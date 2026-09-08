@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Karachi Football Academy — premium football training in Bahadurabad, Karachi for boys and girls up to Under-18.">
+  <title>Karachi Football Academy | KFA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+  --blue: #071a38;
+  --blue2: #0b2f63;
+  --gold: #d7a52b;
+  --gold2: #f1c54c;
+  --white: #f7f8fa;
+  --ink: #07101f;
+  --muted: #8d9aae;
+  --max: 1200px;
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box
+}
+
+html {
+  scroll-behavior: smooth
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: Inter, Arial, sans-serif;
+  overflow-x: hidden
+}
+
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .035;
+  background-image: linear-gradient(90deg, #000 1px, transparent 1px), linear-gradient(#000 1px, transparent 1px);
+  background-size: 48px 48px;
+  z-index: 99
+}
+
+a {
+  color: inherit;
+  text-decoration: none
+}
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  background: #050b16;
+  display: grid;
+  place-items: center;
+  z-index: 9999;
+  transition: .5s
+}
+
+.preloader.hide {
+  opacity: 0;
+  visibility: hidden
+}
+
+.loader-ball {
+  font-size: 55px;
+  animation: spin 1.2s linear infinite
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg)
+  }
+}
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5vw;
+  z-index: 100;
+  background: rgba(4, 13, 28, .8);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  color: #fff
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px
+}
+
+.brand img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #fff
+}
+
+.brand span {
+  display: flex;
+  flex-direction: column
+}
+
+.brand strong {
+  font: 800 25px/1 "Barlow Condensed";
+  letter-spacing: 2px
+}
+
+.brand small {
+  font-size: 8px;
+  letter-spacing: 1.7px;
+  color: #b9c4d3;
+  margin-top: 4px
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .7px
+}
+
+.nav a {
+  opacity: .82;
+  transition: .2s
+}
+
+.nav a:hover {
+  opacity: 1;
+  color: var(--gold2)
+}
+
+.nav-cta {
+  padding: 12px 17px;
+  background: var(--gold);
+  color: #07101f !important;
+  opacity: 1 !important
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 28px
+}
+
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: radial-gradient(circle at 78% 46%, #12498b 0, #071a38 34%, #030914 72%);
+  color: #fff;
+  overflow: hidden
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  opacity: .18;
+  background-image: linear-gradient(90deg, transparent 49.5%, #4f87c9 50%, transparent 50.5%), linear-gradient(#4f87c9 1px, transparent 1px);
+  background-size: 120px 120px;
+  transform: perspective(600px) rotateX(60deg) scale(2);
+  transform-origin: center bottom
+}
+
+.stadium-glow {
+  position: absolute;
+  width: 900px;
+  height: 900px;
+  border-radius: 50%;
+  right: -250px;
+  top: -160px;
+  background: radial-gradient(circle, rgba(24, 104, 200, .45), transparent 65%);
+  filter: blur(10px)
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  width: min(650px, var(--max));
+  margin-left: max(7vw, 30px);
+  padding-top: 60px
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--gold2);
+  margin: 0 0 17px
+}
+
+.hero h1,
+.section h2,
+.journey h2,
+.contact h2 {
+  font: 900 clamp(68px, 9vw, 132px)/.78 "Barlow Condensed", sans-serif;
+  letter-spacing: -3px;
+  margin: 0
+}
+
+.hero h1 span,
+.section h2 span,
+.journey h2 span,
+.contact h2 span {
+  color: var(--gold2)
+}
+
+.hero-copy {
+  max-width: 530px;
+  color: #bec8d7;
+  line-height: 1.7;
+  font-size: 16px;
+  margin: 30px 0
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 21px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: .25s
+}
+
+.btn span {
+  font-size: 18px
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: #07101f
+}
+
+.btn-gold:hover {
+  background: var(--gold2);
+  transform: translateY(-2px)
+}
+
+.btn-ghost {
+  border-color: rgba(255, 255, 255, .3);
+  color: #fff
+}
+
+.btn-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold2)
+}
+
+.hero-proof {
+  display: flex;
+  gap: 35px;
+  margin-top: 52px
+}
+
+.hero-proof div {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid rgba(255, 255, 255, .25);
+  padding-left: 15px
+}
+
+.hero-proof b {
+  font: 800 27px "Barlow Condensed"
+}
+
+.hero-proof span {
+  font-size: 8px;
+  letter-spacing: 1.8px;
+  color: #8795a9
+}
+
+.hero-orb {
+  position: absolute;
+  right: 7vw;
+  top: 22%;
+  width: min(38vw, 520px);
+  height: min(38vw, 520px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center
+}
+
+.orb-ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 50%;
+  box-shadow: 0 0 70px rgba(31, 126, 235, .2), inset 0 0 60px rgba(255, 255, 255, .04);
+  animation: pulse 4s ease-in-out infinite
+}
+
+.orb-ring:after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px dashed rgba(215, 165, 43, .5);
+  border-radius: 50%;
+  animation: spin 20s linear infinite
+}
+
+.football {
+  font-size: min(21vw, 240px);
+  filter: drop-shadow(0 35px 35px rgba(0, 0, 0, .45));
+  animation: float 4s ease-in-out infinite
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-16px) rotate(4deg)
+  }
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.04);
+    opacity: .7
+  }
+}
+
+.scroll-cue {
+  position: absolute;
+  right: 5vw;
+  bottom: 40px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #77879e
+}
+
+.scroll-cue span {
+  font-size: 18px;
+  margin-left: 8px;
+  color: var(--gold2)
+}
+
+.marquee {
+  overflow: hidden;
+  background: var(--gold);
+  color: #07101f;
+  font: 800 22px "Barlow Condensed";
+  letter-spacing: 2px;
+  white-space: nowrap;
+  padding: 13px 0
+}
+
+.marquee div {
+  display: inline-block;
+  animation: marquee 22s linear infinite
+}
+
+.marquee span {
+  margin: 0 35px
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%)
+  }
+}
+
+.section {
+  max-width: var(--max);
+  margin: auto;
+  padding: 120px 35px
+}
+
+.section-label {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #68768a;
+  border-top: 1px solid #dce1e8;
+  padding-top: 15px;
+  margin-bottom: 70px
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: center
+}
+
+.about-copy h2,
+.schedule h2,
+.register h2 {
+  font-size: clamp(70px, 8vw, 112px)
+}
+
+.about-copy>p:not(.eyebrow) {
+  color: #647184;
+  line-height: 1.85;
+  max-width: 540px
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: #0a2a56;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 8px
+}
+
+.about-card {
+  position: relative
+}
+
+.about-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  filter: saturate(.9)
+}
+
+.card-stamp {
+  position: absolute;
+  bottom: -18px;
+  right: -18px;
+  background: var(--gold);
+  padding: 20px 25px;
+  font: 900 25px/1 "Barlow Condensed";
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .18)
+}
+
+.card-stamp small {
+  font: 600 8px Inter;
+  letter-spacing: 2px
+}
+
+.dark-section {
+  max-width: none;
+  background: #061327;
+  color: #fff
+}
+
+.dark-section>* {
+  max-width: var(--max);
+  margin-left: auto;
+  margin-right: auto
+}
+
+.dark-section .section-label {
+  color: #73839b;
+  border-color: #263650
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 50px;
+  align-items: end;
+  margin-bottom: 65px
+}
+
+.section-heading h2 {
+  font-size: clamp(70px, 8vw, 110px)
+}
+
+.section-heading>p {
+  max-width: 350px;
+  color: #8997ab;
+  line-height: 1.8;
+  margin: 0
+}
+
+.program-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: #29405e
+}
+
+.program {
+  background: #061327;
+  padding: 34px 27px;
+  min-height: 280px;
+  position: relative;
+  transition: .3s
+}
+
+.program:hover {
+  background: #0b2344;
+  transform: translateY(-5px)
+}
+
+.program>span {
+  font: 700 13px "Barlow Condensed";
+  color: var(--gold2)
+}
+
+.program h3 {
+  font: 800 27px "Barlow Condensed";
+  letter-spacing: 1px;
+  margin: 60px 0 12px
+}
+
+.program p {
+  font-size: 12px;
+  color: #8d9aae;
+  line-height: 1.7
+}
+
+.program b {
+  position: absolute;
+  bottom: 25px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--gold2)
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px
+}
+
+.muted {
+  color: #69778b;
+  line-height: 1.8;
+  max-width: 480px
+}
+
+.location-box {
+  margin-top: 45px;
+  padding: 20px 0;
+  border-top: 1px solid #d9dee6;
+  border-bottom: 1px solid #d9dee6;
+  display: flex;
+  flex-direction: column;
+  gap: 8px
+}
+
+.location-box strong {
+  font: 800 17px "Barlow Condensed";
+  letter-spacing: 1px
+}
+
+.location-box span {
+  font-size: 11px;
+  color: #6e7c90;
+  line-height: 1.5
+}
+
+.timeline {
+  display: grid;
+  gap: 10px
+}
+
+.day {
+  display: grid;
+  grid-template-columns: 65px 1fr auto;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 20px;
+  background: #eef1f5;
+  border-left: 4px solid var(--gold)
+}
+
+.day b {
+  font: 900 20px "Barlow Condensed";
+  color: #09254c
+}
+
+.day span {
+  font-size: 11px;
+  color: #657287
+}
+
+.day strong {
+  font-size: 11px
+}
+
+.day.alt {
+  border-left-color: #0c4d91;
+  background: #f5f6f8
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--gold);
+  color: #07101f
+}
+
+.stats div {
+  padding: 42px 30px;
+  border-right: 1px solid rgba(0, 0, 0, .16);
+  display: flex;
+  flex-direction: column;
+  align-items: center
+}
+
+.stats strong {
+  font: 900 58px "Barlow Condensed";
+  line-height: 1
+}
+
+.stats span {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+  margin-top: 6px
+}
+
+.coach-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px
+}
+
+.coach-card {
+  min-height: 310px;
+  border: 1px solid #233a59;
+  background: linear-gradient(145deg, #091b35, #061327);
+  padding: 30px;
+  position: relative;
+  overflow: hidden
+}
+
+.coach-card:after {
+  content: "KFA";
+  position: absolute;
+  right: -15px;
+  bottom: -55px;
+  font: 900 160px "Barlow Condensed";
+  color: rgba(255, 255, 255, .025)
+}
+
+.coach-number {
+  font: 700 12px "Barlow Condensed";
+  color: var(--gold2)
+}
+
+.coach-card h3 {
+  font: 900 58px "Barlow Condensed";
+  margin: 95px 0 0
+}
+
+.coach-card p {
+  margin: 0;
+  color: var(--gold2);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px
+}
+
+.coach-card small {
+  display: block;
+  color: #75849a;
+  margin-top: 18px;
+  line-height: 1.5
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 18px
+}
+
+.gallery-grid figure {
+  margin: 0;
+  background: #0b1c34;
+  min-height: 250px;
+  overflow: hidden
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: .5s
+}
+
+.gallery-grid figure:hover img {
+  transform: scale(1.05)
+}
+
+.gallery-large {
+  grid-row: span 2
+}
+
+.logo-tile {
+  display: grid;
+  place-items: center;
+  background: #fff !important
+}
+
+.logo-tile img {
+  object-fit: contain;
+  padding: 35px
+}
+
+.journey {
+  background: linear-gradient(115deg, #061327 0%, #0b2c59 55%, #061327 100%);
+  text-align: center
+}
+
+.journey-inner {
+  max-width: 800px !important
+}
+
+.journey-inner h2 {
+  font-size: clamp(70px, 9vw, 120px)
+}
+
+.journey-inner>p:not(.eyebrow) {
+  max-width: 600px;
+  margin: 30px auto;
+  color: #aab6c6;
+  line-height: 1.8
+}
+
+.journey-tag {
+  display: inline-block;
+  border: 1px solid rgba(215, 165, 43, .5);
+  padding: 12px 18px;
+  color: var(--gold2);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.5px
+}
+
+.register-grid {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 100px
+}
+
+.register h2 {
+  font-size: clamp(80px, 9vw, 125px)
+}
+
+.register-grid>div>p:not(.eyebrow) {
+  color: #6b7788;
+  line-height: 1.8
+}
+
+.fee {
+  margin-top: 35px;
+  border-left: 4px solid var(--gold);
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px
+}
+
+.fee small {
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: #7a8799
+}
+
+.fee strong {
+  font: 900 48px "Barlow Condensed"
+}
+
+.fee span {
+  font-size: 10px;
+  color: #7a8799
+}
+
+.register-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px
+}
+
+.register-form label {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #68768a;
+  display: flex;
+  flex-direction: column;
+  gap: 7px
+}
+
+.register-form label:nth-child(3),
+.register-form label:nth-child(4),
+.register-form button,
+.form-note,
+.form-success {
+  grid-column: span 2
+}
+
+.register-form input,
+.register-form select {
+  border: 1px solid #d8dee6;
+  background: #fff;
+  padding: 15px;
+  font: 500 12px Inter;
+  outline: none
+}
+
+.register-form input:focus,
+.register-form select:focus {
+  border-color: var(--gold)
+}
+
+.form-note {
+  font-size: 9px;
+  color: #8490a1;
+  margin: 0
+}
+
+.form-success {
+  display: none;
+  padding: 14px;
+  background: #eaf6ee;
+  color: #176b37;
+  font-size: 10px;
+  font-weight: 700
+}
+
+.form-success.show {
+  display: block
+}
+
+.contact {
+  min-height: 650px;
+  background: radial-gradient(circle at 50% 30%, #1c5597, #071a38 52%, #030913);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden
+}
+
+.contact:before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 49.8%, rgba(255, 255, 255, .12) 50%, transparent 50.2%), linear-gradient(rgba(255, 255, 255, .08) 1px, transparent 1px);
+  background-size: 120px 120px;
+  transform: perspective(400px) rotateX(60deg) scale(2);
+  transform-origin: center bottom;
+  opacity: .35
+}
+
+.contact-inner {
+  position: relative;
+  max-width: 800px;
+  padding: 70px 25px
+}
+
+.contact h2 {
+  font-size: clamp(75px, 10vw, 130px)
+}
+
+.contact-inner>p:not(.eyebrow) {
+  color: #abb7c7;
+  line-height: 1.7;
+  max-width: 650px;
+  margin: 25px auto
+}
+
+.contact-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap
+}
+
+.social {
+  margin-top: 35px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #8e9caf
+}
+
+.social strong {
+  color: #fff
+}
+
+footer {
+  background: #030913;
+  color: #738197;
+  padding: 35px 5vw;
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  align-items: center;
+  font-size: 9px
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px
+}
+
+.footer-brand img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 50%
+}
+
+.footer-brand div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px
+}
+
+.footer-brand strong {
+  font: 800 16px "Barlow Condensed";
+  color: #fff;
+  letter-spacing: 1px
+}
+
+.footer-brand span {
+  font-size: 7px;
+  letter-spacing: 1px
+}
+
+.top-btn {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #b9c3d1;
+  background: #fff;
+  color: #071a38;
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: .25s;
+  cursor: pointer
+}
+
+.top-btn.show {
+  opacity: 1;
+  transform: none
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .8s ease, transform .8s ease
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none
+}
+
+@media(max-width:900px) {
+  .nav {
+    position: absolute;
+    top: 84px;
+    left: 0;
+    right: 0;
+    background: #050f20;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px 7vw
+  }
+
+  .nav.open {
+    display: flex
+  }
+
+  .nav a {
+    padding: 11px
+  }
+
+  .menu-toggle {
+    display: block
+  }
+
+  .hero-orb {
+    opacity: .32;
+    right: -12vw
+  }
+
+  .about-grid,
+  .schedule-grid,
+  .register-grid {
+    grid-template-columns: 1fr;
+    gap: 55px
+  }
+
+  .program-grid {
+    grid-template-columns: 1fr 1fr
+  }
+
+  .coach-grid {
+    grid-template-columns: 1fr
+  }
+
+  .section {
+    padding: 90px 25px
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr
+  }
+
+  .gallery-large {
+    grid-row: auto;
+    grid-column: span 2
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr
+  }
+
+  .section-heading {
+    display: block
+  }
+
+  .section-heading>p {
+    margin-top: 30px
+  }
+
+  .register-form {
+    grid-template-columns: 1fr
+  }
+
+  .register-form label:nth-child(3),
+  .register-form label:nth-child(4),
+  .register-form button,
+  .form-note,
+  .form-success {
+    grid-column: span 1
+  }
+}
+
+@media(max-width:600px) {
+  .site-header {
+    height: 72px;
+    padding: 0 20px
+  }
+
+  .brand img {
+    width: 42px;
+    height: 42px
+  }
+
+  .brand strong {
+    font-size: 21px
+  }
+
+  .brand small {
+    font-size: 7px
+  }
+
+  .nav {
+    top: 72px
+  }
+
+  .hero-content {
+    margin-left: 24px;
+    margin-right: 24px
+  }
+
+  .hero h1 {
+    font-size: 70px
+  }
+
+  .hero-proof {
+    gap: 18px
+  }
+
+  .hero-orb {
+    width: 340px;
+    height: 340px;
+    top: 33%;
+    right: -110px
+  }
+
+  .football {
+    font-size: 145px
+  }
+
+  .scroll-cue {
+    display: none
+  }
+
+  .program-grid {
+    grid-template-columns: 1fr
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr
+  }
+
+  .gallery-large {
+    grid-column: auto
+  }
+
+  .stats div {
+    padding: 30px 10px
+  }
+
+  .stats strong {
+    font-size: 45px
+  }
+
+  .day {
+    grid-template-columns: 45px 1fr;
+    gap: 10px
+  }
+
+  .day strong {
+    grid-column: 2
+  }
+
+  .contact {
+    min-height: 580px
+  }
+
+  footer {
+    flex-direction: column;
+    align-items: flex-start
+  }
+}
+  </style>
+</head>
+<body>
+  <div class="preloader"><div class="loader-ball">⚽</div></div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#home" aria-label="Karachi Football Academy home">
+      <img src="assets/kfa-logo.jpg" alt="Karachi Football Academy logo">
+      <span><strong>KFA</strong><small>KARACHI FOOTBALL ACADEMY</small></span>
+    </a>
+
+    <button class="menu-toggle" aria-label="Open navigation">☰</button>
+    <nav class="nav">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#programs">Programs</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#coaches">Coaches</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cta" href="#register">BOOK A TRIAL</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid"></div>
+      <div class="stadium-glow"></div>
+      <div class="hero-content reveal">
+        <p class="eyebrow">EST. 2022 • KARACHI • PAKISTAN</p>
+        <h1>PLAY WITH<br><span>PURPOSE.</span></h1>
+        <p class="hero-copy">Elite football development for boys and girls up to Under-18. Train hard, think faster, play together.</p>
+        <div class="hero-actions">
+          <a href="#register" class="btn btn-gold">BOOK A TRIAL <span>→</span></a>
+          <a href="#programs" class="btn btn-ghost">EXPLORE PROGRAMS</a>
+        </div>
+        <div class="hero-proof">
+          <div><b>50+</b><span>PLAYERS</span></div>
+          <div><b>U-18</b><span>PATHWAY</span></div>
+          <div><b>2022</b><span>ESTABLISHED</span></div>
+        </div>
+      </div>
+      <div class="hero-orb">
+        <div class="orb-ring"></div>
+        <div class="football">⚽</div>
+      </div>
+      <div class="scroll-cue">SCROLL <span>↓</span></div>
+    </section>
+
+    <section class="marquee" aria-label="Academy values">
+      <div>DISCIPLINE <span>✦</span> TEAMWORK <span>✦</span> DEVELOPMENT <span>✦</span> CONFIDENCE <span>✦</span> COMPETE <span>✦</span> DISCIPLINE <span>✦</span></div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="section-label">01 / THE ACADEMY</div>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p class="eyebrow">MORE THAN TRAINING</p>
+          <h2>ALL PLAYERS<br>ARE <span>CREATED.</span></h2>
+          <p>Karachi Football Academy is a premium football development academy based in Bahadurabad. Since 2022, KFA has focused on building technically confident, tactically intelligent and disciplined young footballers.</p>
+          <p>Our sessions are designed around age-appropriate development, match experience and a positive team environment. We train both boys and girls through Under-18.</p>
+          <a class="text-link" href="#register">START YOUR JOURNEY →</a>
+        </div>
+        <div class="about-card reveal">
+          <img src="assets/kfa-players.jpg" alt="KFA young players at training">
+          <div class="card-stamp">KFA<br><small>SINCE 2022</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark-section" id="programs">
+      <div class="section-label">02 / PROGRAMS</div>
+      <div class="section-heading reveal">
+        <div><p class="eyebrow">TRAIN. IMPROVE. COMPETE.</p><h2>YOUR NEXT<br><span>LEVEL.</span></h2></div>
+        <p>Professional-style coaching adapted for developing players, from first touches to advanced match play.</p>
+      </div>
+      <div class="program-grid">
+        <article class="program reveal"><span>01</span><h3>FOUNDATION</h3><p>Ball mastery, passing, receiving, movement and confidence for developing players.</p><b>U-10</b></article>
+        <article class="program reveal"><span>02</span><h3>DEVELOPMENT</h3><p>Technique under pressure, decision-making, positioning and small-sided game intelligence.</p><b>U-18</b></article>
+        <article class="program reveal"><span>03</span><h3>PERFORMANCE</h3><p>Advanced tactical work, fitness, match preparation and competitive game experience.</p><b>U-18</b></article>
+        <article class="program reveal"><span>04</span><h3>GOALKEEPER</h3><p>Dedicated goalkeeper fundamentals, reactions, distribution and match situations.</p><b>ALL LEVELS</b></article>
+      </div>
+    </section>
+
+    <section class="section schedule" id="schedule">
+      <div class="section-label">03 / TRAINING</div>
+      <div class="schedule-grid">
+        <div class="reveal">
+          <p class="eyebrow">WEEKLY SCHEDULE</p>
+          <h2>SHOW UP.<br><span>LEVEL UP.</span></h2>
+          <p class="muted">Three training days each week • 1.5-hour sessions • Indoor artificial turf.</p>
+          <div class="location-box">
+            <strong>SHAHEED-E-MILLAT / BAHADURABAD</strong>
+            <span>SNPA-66 Siraj ud-Daulah Rd, opposite Naheed Super Market</span>
+          </div>
+        </div>
+        <div class="timeline reveal">
+          <div class="day"><b>TUE</b><span>Batch 1 • U-10</span><strong>5:00 — 6:30 PM</strong></div>
+          <div class="day"><b>THU</b><span>Batch 1 • U-10</span><strong>5:00 — 6:30 PM</strong></div>
+          <div class="day"><b>SAT</b><span>Batch 1 • U-10</span><strong>5:00 — 6:30 PM</strong></div>
+          <div class="day alt"><b>TUE</b><span>Batch 2 • U-18</span><strong>6:30 — 8:00 PM</strong></div>
+          <div class="day alt"><b>THU</b><span>Batch 2 • U-18</span><strong>6:30 — 8:00 PM</strong></div>
+          <div class="day alt"><b>SAT</b><span>Batch 2 • U-18</span><strong>6:30 — 8:00 PM</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><strong>50+</strong><span>PLAYERS</span></div>
+      <div><strong>3</strong><span>TRAINING DAYS</span></div>
+      <div><strong>1.5</strong><span>HOUR SESSIONS</span></div>
+      <div><strong>U-18</strong><span>DEVELOPMENT PATH</span></div>
+    </section>
+
+    <section class="section dark-section coaches" id="coaches">
+      <div class="section-label">04 / COACHING</div>
+      <div class="section-heading reveal">
+        <div><p class="eyebrow">THE TEAM BEHIND THE PLAYERS</p><h2>COACHING<br><span>MATTERS.</span></h2></div>
+        <p>Meet the coaching team guiding KFA players through technical, tactical and competitive development.</p>
+      </div>
+      <div class="coach-grid">
+        <article class="coach-card"><div class="coach-number">01</div><h3>ARSALAN</h3><p>Head Coach</p><small>Player development • Match coaching</small></article>
+        <article class="coach-card"><div class="coach-number">02</div><h3>LATIF</h3><p>Coach</p><small>Technical development • Team sessions</small></article>
+        <article class="coach-card"><div class="coach-number">03</div><h3>HUSSAIN</h3><p>Coach</p><small>Training • Match preparation</small></article>
+      </div>
+    </section>
+
+    <section class="section gallery" id="gallery">
+      <div class="section-label">05 / GALLERY</div>
+      <div class="section-heading reveal">
+        <div><p class="eyebrow">LIFE AT KFA</p><h2>ON THE<br><span>PITCH.</span></h2></div>
+        <p>Training days, academy moments and the players who make KFA what it is.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-large"><img src="assets/kfa-season.jpg" alt="KFA new season poster"></figure>
+        <figure><img src="assets/kfa-players.jpg" alt="KFA players on the pitch"></figure>
+        <figure class="logo-tile"><img src= alt="Karachi Football Academy crest"></figure>
+      </div>
+    </section>
+
+    <section class="section dark-section journey">
+      <div class="section-label">06 / BEYOND KARACHI</div>
+      <div class="journey-inner reveal">
+        <p class="eyebrow">THE NEXT CHAPTER</p>
+        <h2>FROM KARACHI<br>TO <span>MALAYSIA.</span></h2>
+        <p>KFA is preparing for an international football experience in Malaysia — giving our players an opportunity to compete, learn and experience football beyond their home city.</p>
+        <div class="journey-tag">INTERNATIONAL EXPERIENCE • MALAYSIA</div>
+      </div>
+    </section>
+
+    <section class="section register" id="register">
+      <div class="section-label">07 / REGISTRATION</div>
+      <div class="register-grid">
+        <div class="reveal">
+          <p class="eyebrow">READY TO START?</p>
+          <h2>BOOK A<br><span>TRIAL.</span></h2>
+          <p>Fill in the form and our academy team can guide you on the next step. Trial and registration are handled through the academy.</p>
+          <div class="fee"><small>MONTHLY TRAINING</small><strong>PKR 5,000</strong><span>Registration: PKR 5,000</span></div>
+        </div>
+        <form class="register-form reveal" id="registrationForm">
+          <input type="hidden" name="_subject" value="KFA Trial Request - New Player">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="true">
+          <label>PLAYER NAME<input name="player" required placeholder="Enter player name"></label>
+          <label>AGE<input name="age" type="number" min="4" max="18" required placeholder="Age"></label>
+          <label>GUARDIAN NAME<input name="guardian" required placeholder="Parent / guardian"></label>
+          <label>PHONE<input name="phone" type="tel" required placeholder="03XX XXXXXXX"></label>
+          <label>EMAIL<input name="email" type="email" required placeholder="Parent / guardian email"></label>
+          <label>GENDER<select name="gender" required><option value="">Select</option><option>Boy</option><option>Girl</option></select></label>
+          <label>BATCH<select name="batch" required><option value="">Choose batch</option><option>U-10 • 5:00–6:30 PM</option><option>U-18 • 6:30–8:00 PM</option></select></label>
+          <button class="btn btn-gold" type="submit">REQUEST A TRIAL <span>→</span></button>
+          <p class="form-note">Your trial request will be sent to KFA. No payment is taken online.</p>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-overlay"></div>
+      <div class="contact-inner reveal">
+        <p class="eyebrow">FIND KFA</p>
+        <h2>COME PLAY<br><span>WITH US.</span></h2>
+        <p>Plot No. SNPA-66, Siraj ud-Daulah Road, opposite Naheed Super Market, Bahadurabad Bahadur Yar Jang CHS, Karachi.</p>
+        <div class="contact-actions">
+          <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&query=SNPA-66%20Siraj%20ud-Daulah%20Road%20Bahadurabad%20Karachi" target="_blank" rel="noopener">OPEN IN MAPS ↗</a>
+          <a class="btn btn-ghost" href="#register">REGISTER NOW</a>
+        </div>
+       <div class="social">
+        <div>Instagram: <strong><a href="https://www.instagram.com/p/DcWX8BWjEKe/" target="_blank"
+              rel="noopener noreferrer">@karachifootballacademy</a></strong></div>
+</div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand"><img src="assets/kfa-logo.jpg" alt=""><div><strong>KARACHI FOOTBALL ACADEMY</strong><span>ALL PLAYERS ARE NOT BORN. THEY ARE CREATED.</span></div></div>
+    <p>© 2022–2026 Karachi Football Academy. All rights reserved.</p>
+  </footer>
+
+  <button class="top-btn" aria-label="Back to top">↑</button>
+  <script>
+    const preloader=document.querySelector('.preloader');
+window.addEventListener('load',()=>setTimeout(()=>preloader.classList.add('hide'),450));
+
+const menu=document.querySelector('.menu-toggle');
+const nav=document.querySelector('.nav');
+menu.addEventListener('click',()=>nav.classList.toggle('open'));
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting) entry.target.classList.add('visible')});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+const topBtn=document.querySelector('.top-btn');
+window.addEventListener('scroll',()=>topBtn.classList.toggle('show',window.scrollY>500));
+topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+const form = document.getElementById('registrationForm');
+const formStatus = document.getElementById('formStatus');
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    return;
+  }
+
+  const submitButton = form.querySelector('button[type="submit"]');
+  const originalText = 'REQUEST A TRIAL <span>→</span>';
+
+  submitButton.disabled = true;
+  submitButton.innerHTML = 'SENDING… <span>→</span>';
+  formStatus.className = 'form-status show';
+  formStatus.textContent = 'Sending your trial request…';
+
+  try {
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    const response = await fetch('https://formsubmit.co/ajax/fatmj812@gmail.com', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(data)
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok || result.success === false) {
+      throw new Error(result.message || 'The form service could not accept the request.');
+    }
+
+    form.reset();
+    formStatus.className = 'form-status success';
+    formStatus.textContent = '✓ Trial request sent successfully. KFA will receive it at fatmj812@gmail.com.';
+  } catch (error) {
+    formStatus.className = 'form-status error';
+    formStatus.textContent = 'Could not send the request right now. Please make sure the site is online and that the KFA email has been activated with FormSubmit. You can also contact the academy directly.';
+    console.error('KFA trial form error:', error);
+  } finally {
+    submitButton.disabled = false;
+    submitButton.innerHTML = originalText;
+  }
+});
+
+  </script>
+</body>
+</html>,
